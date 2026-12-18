@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Wash Techcare</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    header { background: #0f4c81; color: #fff; padding: 14px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; letter-spacing: 0.5px; }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 10; }
+    .tab { flex: 1; padding: 12px 6px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab.active { color: #0f4c81; border-bottom-color: #0f4c81; background: #eff6ff; }
+    .container { max-width: 520px; margin: 14px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    button { width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 8px; background: #0f4c81; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .msg { margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; }
+    .msg.ok { background: #dcfce7; color: #166534; display: block; }
+    .msg.err { background: #fee2e2; color: #991b1b; display: block; }
+    .qr-box { text-align: center; margin-top: 10px; }
+    .qr-box img { border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Krishna Wash Techcare</h1>
+  <p>Krishna</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('cust', this)">1. Customer</div>
+  <div class="tab" onclick="switchTab('comp', this)">2. Complain</div>
+  <div class="tab" onclick="switchTab('job', this)">3. Job Card</div>
+</div>
+
+<div class="container">
+
+  <div id="cust" class="section active">
+    <div class="card">
+      <label>Mobile Number (10 digits)</label>
+      <input type="tel" id="c_mobile" placeholder="Enter mobile number" oninput="autoCleanPhone(this); if(this.value.length===10) checkCust();" />
+      <div id="c_status" class="msg"></div>
+
+      <div id="c_form" style="display:none;">
+        <label>Customer ID</label>
+        <input type="text" id="c_id" required />
+        <label>Customer Name</label>
+        <input type="text" id="c_name" placeholder="Full Name" />
+        <label>Address</label>
+        <textarea id="c_address" rows="2" placeholder="Full Address"></textarea>
+        <label>Area / Village</label>
+        <input type="text" id="c_area" placeholder="Area" />
+        <button onclick="saveCustomer()">Save Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="comp" class="section">
+    <div class="card">
+      <label>Search Mobile Number</label>
+      <input type="tel" id="cmp_mobile" placeholder="10-digit mobile" oninput="autoCleanPhone(this); if(this.value.length===10) loadComplainInit();" />
+      <div id="cmp_msg" class="msg"></div>
+
+      <div id="cmp_match_wrap" style="display:none;">
+        <label>Previous Appliances (Auto-fill)</label>
+        <select id="cmp_matches" onchange="applyMatch(this.value)"></select>
+      </div>
+
+      <label>Last Complain ID</label>
+      <input type="text" id="cmp_last_id" readonly />
+      <label>Customer ID</label>
+      <input type="text" id="cmp_cust_id" />
+      <label>Name</label>
+      <input type="text" id="cmp_name" />
+      <label>Address</label>
+      <input type="text" id="cmp_address" />
+      <label>Brand</label>
+      <input type="text" id="cmp_brand" placeholder="LG / Samsung / IFB..." />
+      <label>Product</label>
+      <input type="text" id="cmp_product" placeholder="Washing Machine / Dishwasher..." />
+      <label>Model</label>
+      <input type="text" id="cmp_model" />
+      <label>Serial No</label>
+      <input type="text" id="cmp_serial" />
+      <label>Issue / Problem</label>
+      <textarea id="cmp_issue" rows="2"></textarea>
+      <button onclick="saveComplain()">Register Complain</button>
+    </div>
+  </div>
+
+  <div id="job" class="section">
+    <div class="card">
+      <label>Job ID</label>
+      <input type="text" id="j_job_id" oninput="updateQR()" placeholder="JOB-0001" />
+      <label>Complain ID</label>
+      <input type="text" id="j_comp_id" placeholder="CMP-0001" />
+      <label>Service Type</label>
+      <select id="j_service_type" onchange="setCharge()">
+        <option value="Visit/Inspection" data-charge="300">Visit / Inspection (₹300)</option>
+        <option value="Repair" data-charge="500">Repair (₹500)</option>
+        <option value="Installation" data-charge="600">Installation (₹600)</option>
+        <option value="Warranty" data-charge="0">Warranty (₹0)</option>
+      </select>
+      <label>Service Charge (₹)</label>
+      <input type="number" id="j_service_charge" value="300" />
+      <label>Part Changed (Write or Add New)</label>
+      <input type="text" id="j_parts" placeholder="Drain Pump / PCB / Belt..." />
+      <label>Part Charge (₹)</label>
+      <input type="number" id="j_part_charge" value="0" />
+      <label>Accessory Sale</label>
+      <input type="text" id="j_accessory" placeholder="Stand / Cover / Pipe..." />
+      <label>Accessory Charge (₹)</label>
+      <input type="number" id="j_accessory_charge" value="0" />
+      <label>Location</label>
+      <input type="text" id="j_location" placeholder="Address / GPS" />
+      <label>Job Status</label>
+      <select id="j_status">
+        <option value="Closed">Closed</option>
+        <option value="Pending Part">Pending Part</option>
+        <option value="In Progress">In Progress</option>
+      </select>
+      <label>Customer Signature Name</label>
+      <input type="text" id="j_sign" placeholder="Signed by" />
+
+      <div class="qr-box" id="qr_box" style="display:none;">
+        <img id="qr_img" alt="Job QR" width="140" height="140" />
+      </div>
+
+      <button onclick="saveJobCard()">Save Job Card</button>
+      <div id="j_msg" class="msg"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+  let savedMatches = [];
+
+  function autoCleanPhone(el) {
+    let v = el.value.replace(/\D/g, "");
+    if (v.length > 10 && v.startsWith("91")) v = v.slice(2);
+    el.value = v.slice(0, 10);
+  }
+
+  function switchTab(id, el) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    el.classList.add("active");
+  }
+
+  async function api(payload) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function checkCust() {
+    const mobile = document.getElementById("c_mobile").value;
+    const msg = document.getElementById("c_status");
+    const form = document.getElementById("c_form");
+    msg.className = "msg ok"; msg.innerText = "Checking...";
+    const r = await api({ action: "checkCustomer", mobile });
+    if (r.exists) {
+      msg.className = "msg err";
+      msg.innerText = "Already registered: " + r.customer.name + " (" + r.customer.customerId + ")";
+      form.style.display = "none";
+    } else {
+      msg.className = "msg ok";
+      msg.innerText = "New customer. Fill details below.";
+      document.getElementById("c_id").value = r.nextId || "";
+      form.style.display = "block";
+    }
+  }
+
+  async function saveCustomer() {
+    const data = {
+      mobile: document.getElementById("c_mobile").value,
+      customerId: document.getElementById("c_id").value,
+      name: document.getElementById("c_name").value,
+      address: document.getElementById("c_address").value,
+      area: document.getElementById("c_area").value
+    };
+    const r = await api({ action: "registerCustomer", data });
+    const msg = document.getElementById("c_status");
+    msg.className = r.success ? "msg ok" : "msg err";
+    msg.innerText = r.message;
+    if (r.success) document.getElementById("c_form").style.display = "none";
+  }
+
+  async function loadComplainInit() {
+    const mobile = document.getElementById("cmp_mobile").value;
+    const msg = document.getElementById("cmp_msg");
+    msg.className = "msg ok"; msg.innerText = "Searching...";
+    const r = await api({ action: "getComplainInit", mobile });
+    savedMatches = r.matches || [];
+    document.getElementById("cmp_last_id").value = r.lastComplainId || "";
+    if (r.customer) {
+      document.getElementById("cmp_cust_id").value = r.customer.customerId;
+      document.getElementById("cmp_name").value = r.customer.name;
+      document.getElementById("cmp_address").value = r.customer.address;
+      msg.innerText = "Customer found & auto-filled.";
+    } else {
+      msg.innerText = "Not in Customer list. You can still enter details.";
+    }
+    const wrap = document.getElementById("cmp_match_wrap");
+    const sel = document.getElementById("cmp_matches");
+    if (savedMatches.length > 0) {
+      sel.innerHTML = `<option value="">-- Select previous appliance --</option>` +
+        savedMatches.map((m, i) => `<option value="${i}">${m.brand} ${m.product} (${m.model})</option>`).join("");
+      wrap.style.display = "block";
+    } else {
+      wrap.style.display = "none";
+    }
+  }
+
+  function applyMatch(idx) {
+    if (idx === "") return;
+    const m = savedMatches[idx];
+    document.getElementById("cmp_brand").value = m.brand || "";
+    document.getElementById("cmp_product").value = m.product || "";
+    document.getElementById("cmp_model").value = m.model || "";
+    document.getElementById("cmp_serial").value = m.serialNo || "";
+  }
+
+  async function saveComplain() {
+    const data = {
+      mobile: document.getElementById("cmp_mobile").value,
+      customerId: document.getElementById("cmp_cust_id").value,
+      name: document.getElementById("cmp_name").value,
+      address: document.getElementById("cmp_address").value,
+      brand: document.getElementById("cmp_brand").value,
+      product: document.getElementById("cmp_product").value,
+      model: document.getElementById("cmp_model").value,
+      serialNo: document.getElementById("cmp_serial").value,
+      issue: document.getElementById("cmp_issue").value
+    };
+    const r = await api({ action: "saveComplain", data });
+    const msg = document.getElementById("cmp_msg");
+    msg.className = r.success ? "msg ok" : "msg err";
+    msg.innerText = r.message + (r.jobId ? " | Job ID: " + r.jobId : "");
+    if (r.success) {
+      document.getElementById("j_job_id").value = r.jobId;
+      document.getElementById("j_comp_id").value = r.complainId;
+      updateQR();
+    }
+  }
+
+  function setCharge() {
+    const sel = document.getElementById("j_service_type");
+    const charge = sel.options[sel.selectedIndex].getAttribute("data-charge");
+    document.getElementById("j_service_charge").value = charge;
+  }
+
+  function updateQR() {
+    const id = document.getElementById("j_job_id").value.trim();
+    const box = document.getElementById("qr_box");
+    const img = document.getElementById("qr_img");
+    if (id) {
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=" + encodeURIComponent(id);
+      box.style.display = "block";
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  async function saveJobCard() {
+    const data = {
+      jobId: document.getElementById("j_job_id").value,
+      complainId: document.getElementById("j_comp_id").value,
+      serviceType: document.getElementById("j_service_type").value,
+      serviceCharge: document.getElementById("j_service_charge").value,
+      parts: document.getElementById("j_parts").value,
+      partCharge: document.getElementById("j_part_charge").value,
+      accessory: document.getElementById("j_accessory").value,
+      accessoryCharge: document.getElementById("j_accessory_charge").value,
+      location: document.getElementById("j_location").value,
+      status: document.getElementById("j_status").value,
+      signature: document.getElementById("j_sign").value
+    };
+    const r = await api({ action: "saveJobCard", data });
+    const msg = document.getElementById("j_msg");
+    msg.className = r.success ? "msg ok" : "msg err";
+    msg.innerText = r.message;
+  }
+</script>
+</body>
+</html>
