@@ -20,11 +20,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare web folder & Capacitor
         run: |
@@ -40,39 +40,6 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          for i in 1 2 3; do
-            ./gradlew assembleDebug --refresh-dependencies && break || {
-              echo "Gradle debug build attempt $i failed, retrying..."
-              sleep 10
-            }
-          done
-      - name: Check generated APK & AAB paths
-        run: |
-          find android/app/build/outputs -type f \( -name "*.apk" -o -name "*.aab" \) || true
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Krishna-Wash-Techcare-APK
-          path: android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: warn
-      - name: Debug outputs directory
-        run: |
-          ls -la android/app/build/outputs || true
-          find android/app/build/outputs -maxdepth 4 -type f || true
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Krishna-Wash-Techcare-APK
-          path: |
-            android/app/build/outputs/apk/**/*.apk
-            android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: warn
-      - name: Build Debug APK with retry
-        run: |
-          cd android
-          chmod +x gradlew
           ok=0
           for i in 1 2 3; do
             if ./gradlew assembleDebug --refresh-dependencies; then
@@ -83,14 +50,6 @@ jobs:
             sleep 10
           done
           test "$ok" -eq 1
-
-      - name: Upload Signed AAB Artifact
-        if: hashFiles('android/app/build/outputs/bundle/release/*.aab') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: Krishna-Wash-Techcare-AAB
-          path: android/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: warn
 
       - name: Decode Release Keystore & Build Signed AAB
         env:
@@ -138,11 +97,17 @@ jobs:
           cd android
           ./gradlew bundleRelease
 
+      - name: Debug outputs directory
+        run: |
+          ls -la android/app/build/outputs || true
+          find android/app/build/outputs -maxdepth 4 -type f || true
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Krishna-Wash-Techcare-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
 
       - name: Upload Signed AAB Artifact
         if: hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != ''
@@ -150,9 +115,10 @@ jobs:
         with:
           name: Krishna-Wash-Techcare-AAB
           path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
 
       - name: Publish to GitHub Releases
-        if: always()
+        if: success()
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
