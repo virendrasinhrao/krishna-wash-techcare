@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -90,15 +93,28 @@ jobs:
           cd android
           ./gradlew bundleRelease
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Krishna-Wash-Techcare-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Upload Signed AAB
+      - name: Upload Signed AAB Artifact
         if: hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != ''
         uses: actions/upload-artifact@v4
         with:
           name: Krishna-Wash-Techcare-AAB
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish to GitHub Releases
+        if: always()
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Krishna Wash Techcare v${{ github.run_number }}
+          files: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          fail_on_unmatched_files: false
