@@ -56,6 +56,33 @@ jobs:
           name: Krishna-Wash-Techcare-APK
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: warn
+      - name: Debug outputs directory
+        run: |
+          ls -la android/app/build/outputs || true
+          find android/app/build/outputs -maxdepth 4 -type f || true
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Krishna-Wash-Techcare-APK
+          path: |
+            android/app/build/outputs/apk/**/*.apk
+            android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+      - name: Build Debug APK with retry
+        run: |
+          cd android
+          chmod +x gradlew
+          ok=0
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug --refresh-dependencies; then
+              ok=1
+              break
+            fi
+            echo "Gradle debug build attempt $i failed, retrying..."
+            sleep 10
+          done
+          test "$ok" -eq 1
 
       - name: Upload Signed AAB Artifact
         if: hashFiles('android/app/build/outputs/bundle/release/*.aab') != ''
