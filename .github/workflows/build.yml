@@ -46,6 +46,24 @@ jobs:
               sleep 10
             }
           done
+      - name: Check generated APK & AAB paths
+        run: |
+          find android/app/build/outputs -type f \( -name "*.apk" -o -name "*.aab" \) || true
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Krishna-Wash-Techcare-APK
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+
+      - name: Upload Signed AAB Artifact
+        if: hashFiles('android/app/build/outputs/bundle/release/*.aab') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Krishna-Wash-Techcare-AAB
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
 
       - name: Decode Release Keystore & Build Signed AAB
         env:
