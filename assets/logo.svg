@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="kwtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#kwtGrad)"/>
+  <circle cx="256" cy="236" r="118" fill="#07111f" stroke="#ccfbf1" stroke-width="14"/>
+  <path d="M196 236a60 60 0 0 1 102-43" fill="none" stroke="#5eead4" stroke-width="16" stroke-linecap="round"/>
+  <path d="M316 236a60 60 0 0 1-102 43" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round"/>
+  <text x="256" y="428" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="4">KWT</text>
+</svg>
