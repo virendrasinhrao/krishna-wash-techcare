@@ -1,0 +1,8 @@
+{
+  "appId": "com.krishnawashtechcare.app",
+  "appName": "Krishna Wash Techcare",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
