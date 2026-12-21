@@ -3,296 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krishna Wash Techcare</title>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-512.svg" type="image/svg+xml" />
+  <title>Krishna Wash Techcare CRM</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
-    header { background: #0f4c81; color: #fff; padding: 14px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-    header h1 { margin: 0; font-size: 18px; }
-    header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; letter-spacing: 0.5px; }
-    .tabs { display: flex; background: #fff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 10; }
-    .tab { flex: 1; padding: 12px 6px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
-    .tab.active { color: #0f4c81; border-bottom-color: #0f4c81; background: #eff6ff; }
-    .container { max-width: 520px; margin: 14px auto; padding: 0 12px; }
-    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 14px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-    button { width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 8px; background: #0f4c81; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .msg { margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; }
-    .msg.ok { background: #dcfce7; color: #166534; display: block; }
-    .msg.err { background: #fee2e2; color: #991b1b; display: block; }
-    .qr-box { text-align: center; margin-top: 10px; }
-    .qr-box img { border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; }
+    :root {
+      --bg-1: #07111f; --bg-2: #0d1f2d; --card: rgba(17, 30, 49, 0.9);
+      --card-2: rgba(25, 44, 71, 0.8); --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6; --teal-dark: #0f766e;
+      --amber: #fbbf24; --emerald: #22c55e; --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(900px 420px at 10% -5%, rgba(20,184,166,0.22), transparent 60%),
+                  linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px);
+      background: rgba(7,17,31,0.82); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; }
+    .brand h1 { margin: 0; font-size: 1.04rem; }
+    .brand p { margin: 0; font-size: 0.75rem; color: var(--muted); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .nav-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .nav-pills button {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      padding: 9px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .nav-pills button.active { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color: #fff; border-color: transparent; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 0.92rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color: #fff; }
+    .btn-ok { background: linear-gradient(135deg, #15803d, var(--emerald)); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #d97706, var(--amber)); color: #09111d; }
+    .btn-ghost { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+    .hidden { display: none; }
+    .toast { position: fixed; bottom: 20px; right: 16px; z-index: 60; background: #0f172a; border: 1px solid var(--teal); padding: 10px 14px; border-radius: 12px; display: none; }
+    @media print { body * { visibility: hidden; } #printSheet, #printSheet * { visibility: visible; } #printSheet { position: fixed; inset: 0; background: #fff; color: #000; padding: 20px; display: block !important; } .no-print { display: none !important; } }
+    #printSheet { display: none; background: #fff; color: #0f172a; border-radius: 14px; padding: 20px; }
   </style>
 </head>
 <body>
-
-<header>
-  <h1>Krishna Wash Techcare</h1>
-  <p>Krishna</p>
-</header>
-
-<div class="tabs">
-  <div class="tab active" onclick="switchTab('cust', this)">1. Customer</div>
-  <div class="tab" onclick="switchTab('comp', this)">2. Complain</div>
-  <div class="tab" onclick="switchTab('job', this)">3. Job Card</div>
-</div>
-
-<div class="container">
-
-  <div id="cust" class="section active">
-    <div class="card">
-      <label>Mobile Number (10 digits)</label>
-      <input type="tel" id="c_mobile" placeholder="Enter mobile number" oninput="autoCleanPhone(this); if(this.value.length===10) checkCust();" />
-      <div id="c_status" class="msg"></div>
-
-      <div id="c_form" style="display:none;">
-        <label>Customer ID</label>
-        <input type="text" id="c_id" required />
-        <label>Customer Name</label>
-        <input type="text" id="c_name" placeholder="Full Name" />
-        <label>Address</label>
-        <textarea id="c_address" rows="2" placeholder="Full Address"></textarea>
-        <label>Area / Village</label>
-        <input type="text" id="c_area" placeholder="Area" />
-        <button onclick="saveCustomer()">Save Customer</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="KWT Logo" />
+        <div>
+          <h1>Krishna Wash Techcare</h1>
+          <p>Job Sheet Hub · No Job Card</p>
+        </div>
       </div>
+      <span id="cfgStatus" style="font-size:0.78rem; color:#5eead4;">Ready</span>
     </div>
-  </div>
+  </header>
 
-  <div id="comp" class="section">
-    <div class="card">
-      <label>Search Mobile Number</label>
-      <input type="tel" id="cmp_mobile" placeholder="10-digit mobile" oninput="autoCleanPhone(this); if(this.value.length===10) loadComplainInit();" />
-      <div id="cmp_msg" class="msg"></div>
+  <main class="container">
+    <nav class="nav-pills" id="tabs">
+      <button class="active" data-tab="cust">Customer</button>
+      <button data-tab="cmp">Complain</button>
+      <button data-tab="job">Job Sheet</button>
+      <button data-tab="bill">Billing & Exports</button>
+      <button data-tab="amc">6M AMC</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
 
-      <div id="cmp_match_wrap" style="display:none;">
-        <label>Previous Appliances (Auto-fill)</label>
-        <select id="cmp_matches" onchange="applyMatch(this.value)"></select>
+    <section id="tab-cust" class="card">
+      <h3>Customer Registration</h3>
+      <div class="grid-3">
+        <div><label>Mobile</label><input id="cMobile" /></div>
+        <div><label>Customer ID</label><input id="cId" /></div>
+        <div><label>Name</label><input id="cName" /></div>
       </div>
-
-      <label>Last Complain ID</label>
-      <input type="text" id="cmp_last_id" readonly />
-      <label>Customer ID</label>
-      <input type="text" id="cmp_cust_id" />
-      <label>Name</label>
-      <input type="text" id="cmp_name" />
-      <label>Address</label>
-      <input type="text" id="cmp_address" />
-      <label>Brand</label>
-      <input type="text" id="cmp_brand" placeholder="LG / Samsung / IFB..." />
-      <label>Product</label>
-      <input type="text" id="cmp_product" placeholder="Washing Machine / Dishwasher..." />
-      <label>Model</label>
-      <input type="text" id="cmp_model" />
-      <label>Serial No</label>
-      <input type="text" id="cmp_serial" />
-      <label>Issue / Problem</label>
-      <textarea id="cmp_issue" rows="2"></textarea>
-      <button onclick="saveComplain()">Register Complain</button>
-    </div>
-  </div>
-
-  <div id="job" class="section">
-    <div class="card">
-      <label>Job ID</label>
-      <input type="text" id="j_job_id" oninput="updateQR()" placeholder="JOB-0001" />
-      <label>Complain ID</label>
-      <input type="text" id="j_comp_id" placeholder="CMP-0001" />
-      <label>Service Type</label>
-      <select id="j_service_type" onchange="setCharge()">
-        <option value="Visit/Inspection" data-charge="300">Visit / Inspection (₹300)</option>
-        <option value="Repair" data-charge="500">Repair (₹500)</option>
-        <option value="Installation" data-charge="600">Installation (₹600)</option>
-        <option value="Warranty" data-charge="0">Warranty (₹0)</option>
-      </select>
-      <label>Service Charge (₹)</label>
-      <input type="number" id="j_service_charge" value="300" />
-      <label>Part Changed (Write or Add New)</label>
-      <input type="text" id="j_parts" placeholder="Drain Pump / PCB / Belt..." />
-      <label>Part Charge (₹)</label>
-      <input type="number" id="j_part_charge" value="0" />
-      <label>Accessory Sale</label>
-      <input type="text" id="j_accessory" placeholder="Stand / Cover / Pipe..." />
-      <label>Accessory Charge (₹)</label>
-      <input type="number" id="j_accessory_charge" value="0" />
-      <label>Location</label>
-      <input type="text" id="j_location" placeholder="Address / GPS" />
-      <label>Job Status</label>
-      <select id="j_status">
-        <option value="Closed">Closed</option>
-        <option value="Pending Part">Pending Part</option>
-        <option value="In Progress">In Progress</option>
-      </select>
-      <label>Customer Signature Name</label>
-      <input type="text" id="j_sign" placeholder="Signed by" />
-
-      <div class="qr-box" id="qr_box" style="display:none;">
-        <img id="qr_img" alt="Job QR" width="140" height="140" />
+      <div class="grid-3" style="margin-top:10px;">
+        <div><label>Address</label><input id="cAddr" /></div>
+        <div><label>Location (Lat,Lng)</label><input id="cLoc" /></div>
+        <div><label>Pincode</label><input id="cPin" /></div>
       </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="saveCustomer(false)">Save / Check</button>
+        <button class="btn btn-ghost" onclick="captureGps('cLoc')">Capture GPS</button>
+      </div>
+    </section>
 
-      <button onclick="saveJobCard()">Save Job Card</button>
-      <div id="j_msg" class="msg"></div>
+    <section id="tab-cmp" class="card hidden">
+      <h3>Complaint Register</h3>
+      <div class="grid-3">
+        <div><label>Mobile</label><input id="mMob" /></div>
+        <div><label>Job ID</label><input id="mJobId" /></div>
+        <div><label>Dealer / Ref.</label><input id="mDealer" /></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div><label>Brand</label><select id="mBrand" onchange="onBrandChange()"><option value="">-- Brand --</option></select></div>
+        <div><label>Product</label><select id="mProduct" onchange="onProductChange()" disabled><option value="">-- Product --</option></select></div>
+        <div><label>Model</label><select id="mModel" disabled><option value="">-- Model --</option></select></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="loadRefs()">Reload Refs</button>
+        <button class="btn btn-primary" onclick="saveComplain()">Save Complain</button>
+      </div>
+    </section>
+
+    <section id="tab-job" class="card hidden">
+      <h3>Job Sheet</h3>
+      <div class="grid-3">
+        <div><label>Job ID</label><input id="jId" /></div>
+        <div><label>Mobile</label><input id="jMob" /></div>
+        <div><label>Customer Name</label><input id="jName" /></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div><label>Office Location</label><input id="jOffice" value="23.064575, 72.585822" /></div>
+        <div><label>Customer Location</label><input id="jCustLoc" /></div>
+        <div><label>Distance</label><input id="jDist" readonly /></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div><label>Net Amount (₹)</label><input id="jNet" type="number" value="0" /></div>
+        <div><label>Status</label><select id="jStatus"><option>Open</option><option>Part Pending</option><option>Closed</option></select></div>
+        <div><label>Action Taken</label><input id="jAction" /></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="captureGps('jCustLoc', true)">GPS & Distance</button>
+        <button class="btn btn-ok" onclick="queueJobSheetUpdate()">Queue to App_Job_Update</button>
+        <button class="btn btn-amber" onclick="openPrintView()">A4 Print</button>
+      </div>
+    </section>
+
+    <section id="tab-bill" class="card hidden">
+      <h3>Invoice, Receipt & Exports</h3>
+      <div class="grid-3">
+        <div>
+          <label>Billing Mode</label>
+          <select id="bMode" onchange="loadPendingInvoiceJobs()">
+            <option value="customer">Bill To Customer (ID only)</option>
+            <option value="dealer">Dealer Ref (All unbilled)</option>
+          </select>
+        </div>
+        <div><label>Dealer / Mobile</label><input id="bFilter" oninput="loadPendingInvoiceJobs()" /></div>
+        <div><label>Pending Job ID</label><select id="bJobSelect"><option value="">-- Select --</option></select></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="generateInvoice()">Generate Invoice</button>
+        <button class="btn btn-ok" onclick="exportDoc('INVOICE')">Download Invoice PDF</button>
+        <button class="btn btn-ghost" onclick="exportDoc('RECEIPT')">Receipt PDF / WA</button>
+        <button class="btn btn-ghost" onclick="exportDoc('STATEMENT')">Statement Email / WA</button>
+      </div>
+    </section>
+
+    <section id="tab-amc" class="card hidden">
+      <h3>6-Month AMC Reminders</h3>
+      <button class="btn btn-ghost" onclick="loadAmcReminders()">Refresh</button>
+      <pre id="amcOut" style="white-space:pre-wrap; color:var(--muted);"></pre>
+    </section>
+
+    <section id="tab-settings" class="card hidden">
+      <h3>App Settings (Saved Locally)</h3>
+      <div class="grid-3">
+        <div><label>Apps Script Web App URL</label><input id="cfgApiUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+        <div><label>UPI ID</label><input id="cfgUpiId" placeholder="krishnawashtechcare@okaxis" /></div>
+        <div><label>Default Office Lat,Lng</label><input id="cfgOffice" value="23.064575, 72.585822" /></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </section>
+
+    <div id="printSheet">
+      <h2 style="margin:0;color:#0f766e;">Krishna Wash Techcare — Job Sheet</h2>
+      <p><b>Job ID:</b> <span id="prJob">-</span> | <b>Customer:</b> <span id="prCust">-</span> | <b>Distance:</b> <span id="prDist">-</span></p>
+      <p><b>Net:</b> ₹<span id="prNet">0</span> | <b>Status:</b> <span id="prStatus">-</span></p>
+      <div class="no-print actions"><button class="btn btn-primary" onclick="window.print()">Print / PDF</button><button class="btn btn-ghost" onclick="printSheet.style.display='none'">Close</button></div>
     </div>
-  </div>
+  </main>
 
-</div>
+  <div class="toast" id="toast"></div>
 
-<script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbwAA-qdssXfK9wkSUWt4GoZ1bJN4AvLvJ5LJnBBuT1wqBUu95L99H4a0SCa5Rs0xkkW/exec";
-  let savedMatches = [];
+  <script>
+    const DEFAULTS = { apiUrl: '', upiId: '', office: '23.064575, 72.585822' };
+    let REFS = { brands: [], products: [], models: [] };
 
-  function autoCleanPhone(el) {
-    let v = el.value.replace(/\D/g, "");
-    if (v.length > 10 && v.startsWith("91")) v = v.slice(2);
-    el.value = v.slice(0, 10);
-  }
-
-  function switchTab(id, el) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    el.classList.add("active");
-  }
-
-  async function api(payload) {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
-  }
-
-  async function checkCust() {
-    const mobile = document.getElementById("c_mobile").value;
-    const msg = document.getElementById("c_status");
-    const form = document.getElementById("c_form");
-    msg.className = "msg ok"; msg.innerText = "Checking...";
-    const r = await api({ action: "checkCustomer", mobile });
-    if (r.exists) {
-      msg.className = "msg err";
-      msg.innerText = "Already registered: " + r.customer.name + " (" + r.customer.customerId + ")";
-      form.style.display = "none";
-    } else {
-      msg.className = "msg ok";
-      msg.innerText = "New customer. Fill details below.";
-      document.getElementById("c_id").value = r.nextId || "";
-      form.style.display = "block";
+    function getCfg() {
+      try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('kwt_cfg') || '{}') }; }
+      catch { return { ...DEFAULTS }; }
     }
-  }
-
-  async function saveCustomer() {
-    const data = {
-      mobile: document.getElementById("c_mobile").value,
-      customerId: document.getElementById("c_id").value,
-      name: document.getElementById("c_name").value,
-      address: document.getElementById("c_address").value,
-      area: document.getElementById("c_area").value
-    };
-    const r = await api({ action: "registerCustomer", data });
-    const msg = document.getElementById("c_status");
-    msg.className = r.success ? "msg ok" : "msg err";
-    msg.innerText = r.message;
-    if (r.success) document.getElementById("c_form").style.display = "none";
-  }
-
-  async function loadComplainInit() {
-    const mobile = document.getElementById("cmp_mobile").value;
-    const msg = document.getElementById("cmp_msg");
-    msg.className = "msg ok"; msg.innerText = "Searching...";
-    const r = await api({ action: "getComplainInit", mobile });
-    savedMatches = r.matches || [];
-    document.getElementById("cmp_last_id").value = r.lastComplainId || "";
-    if (r.customer) {
-      document.getElementById("cmp_cust_id").value = r.customer.customerId;
-      document.getElementById("cmp_name").value = r.customer.name;
-      document.getElementById("cmp_address").value = r.customer.address;
-      msg.innerText = "Customer found & auto-filled.";
-    } else {
-      msg.innerText = "Not in Customer list. You can still enter details.";
+    function loadSettingsUi() {
+      const c = getCfg();
+      cfgApiUrl.value = c.apiUrl; cfgUpiId.value = c.upiId; cfgOffice.value = c.office;
+      jOffice.value = c.office;
+      cfgStatus.textContent = c.apiUrl ? 'API Connected' : 'Set API in Settings';
     }
-    const wrap = document.getElementById("cmp_match_wrap");
-    const sel = document.getElementById("cmp_matches");
-    if (savedMatches.length > 0) {
-      sel.innerHTML = `<option value="">-- Select previous appliance --</option>` +
-        savedMatches.map((m, i) => `<option value="${i}">${m.brand} ${m.product} (${m.model})</option>`).join("");
-      wrap.style.display = "block";
-    } else {
-      wrap.style.display = "none";
+    function saveSettings() {
+      localStorage.setItem('kwt_cfg', JSON.stringify({
+        apiUrl: cfgApiUrl.value.trim(), upiId: cfgUpiId.value.trim(), office: cfgOffice.value.trim() || DEFAULTS.office
+      }));
+      loadSettingsUi(); toast('Settings saved');
     }
-  }
 
-  function applyMatch(idx) {
-    if (idx === "") return;
-    const m = savedMatches[idx];
-    document.getElementById("cmp_brand").value = m.brand || "";
-    document.getElementById("cmp_product").value = m.product || "";
-    document.getElementById("cmp_model").value = m.model || "";
-    document.getElementById("cmp_serial").value = m.serialNo || "";
-  }
+    function toast(m) { const el = document.getElementById('toast'); el.textContent = m; el.style.display = 'block'; clearTimeout(window._t); window._t = setTimeout(() => el.style.display = 'none', 3000); }
+    document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('active')); b.classList.add('active');
+      document.querySelectorAll('section.card').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + b.dataset.tab));
+    }));
 
-  async function saveComplain() {
-    const data = {
-      mobile: document.getElementById("cmp_mobile").value,
-      customerId: document.getElementById("cmp_cust_id").value,
-      name: document.getElementById("cmp_name").value,
-      address: document.getElementById("cmp_address").value,
-      brand: document.getElementById("cmp_brand").value,
-      product: document.getElementById("cmp_product").value,
-      model: document.getElementById("cmp_model").value,
-      serialNo: document.getElementById("cmp_serial").value,
-      issue: document.getElementById("cmp_issue").value
-    };
-    const r = await api({ action: "saveComplain", data });
-    const msg = document.getElementById("cmp_msg");
-    msg.className = r.success ? "msg ok" : "msg err";
-    msg.innerText = r.message + (r.jobId ? " | Job ID: " + r.jobId : "");
-    if (r.success) {
-      document.getElementById("j_job_id").value = r.jobId;
-      document.getElementById("j_comp_id").value = r.complainId;
-      updateQR();
+    async function callApi(action, data = {}, extra = {}) {
+      const { apiUrl } = getCfg();
+      if (!apiUrl) { toast('Open Settings & add Web App URL'); return { ok: false }; }
+      const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, data, ...extra }) });
+      return res.json();
     }
-  }
 
-  function setCharge() {
-    const sel = document.getElementById("j_service_type");
-    const charge = sel.options[sel.selectedIndex].getAttribute("data-charge");
-    document.getElementById("j_service_charge").value = charge;
-  }
-
-  function updateQR() {
-    const id = document.getElementById("j_job_id").value.trim();
-    const box = document.getElementById("qr_box");
-    const img = document.getElementById("qr_img");
-    if (id) {
-      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=" + encodeURIComponent(id);
-      box.style.display = "block";
-    } else {
-      box.style.display = "none";
+    function captureGps(id, calc = false) {
+      if (!navigator.geolocation) return toast('GPS unavailable');
+      navigator.geolocation.getCurrentPosition(p => { document.getElementById(id).value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`; if (calc) calcDist(); toast('GPS captured'); });
     }
-  }
+    function parsePair(s) { const m = String(s || '').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/); return m ? { lat: +m[1], lng: +m[2] } : null; }
+    function calcDist() {
+      const o = parsePair(jOffice.value), c = parsePair(jCustLoc.value); if (!o || !c) return;
+      const R = 6371, r = x => x * Math.PI / 180;
+      const a = Math.sin(r(c.lat-o.lat)/2)**2 + Math.cos(r(o.lat))*Math.cos(r(c.lat))*Math.sin(r(c.lng-o.lng)/2)**2;
+      jDist.value = `${(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1)}-Km. Away`;
+    }
 
-  async function saveJobCard() {
-    const data = {
-      jobId: document.getElementById("j_job_id").value,
-      complainId: document.getElementById("j_comp_id").value,
-      serviceType: document.getElementById("j_service_type").value,
-      serviceCharge: document.getElementById("j_service_charge").value,
-      parts: document.getElementById("j_parts").value,
-      partCharge: document.getElementById("j_part_charge").value,
-      accessory: document.getElementById("j_accessory").value,
-      accessoryCharge: document.getElementById("j_accessory_charge").value,
-      location: document.getElementById("j_location").value,
-      status: document.getElementById("j_status").value,
-      signature: document.getElementById("j_sign").value
-    };
-    const r = await api({ action: "saveJobCard", data });
-    const msg = document.getElementById("j_msg");
-    msg.className = r.success ? "msg ok" : "msg err";
-    msg.innerText = r.message;
-  }
-</script>
+    async function loadRefs() { const r = await callApi('getRefs'); if (!r.ok) return; REFS = r; mBrand.innerHTML = '<option value="">-- Brand --</option>' + (r.brands||[]).map(b=>`<option>${b}</option>`).join(''); }
+    function onBrandChange() { const b = mBrand.value.toLowerCase(); const list = [...new Set(REFS.models.filter(m=>m.brand.toLowerCase()===b&&m.product).map(m=>m.product))]; mProduct.innerHTML = '<option value="">-- Product --</option>' + (list.length?list:(REFS.products||[])).map(p=>`<option>${p}</option>`).join(''); mProduct.disabled = !b; }
+    function onProductChange() { const b = mBrand.value.toLowerCase(), p = mProduct.value.toLowerCase(); const list = [...new Set(REFS.models.filter(m=>m.brand.toLowerCase()===b&&m.product.toLowerCase()===p&&m.model).map(m=>m.model))]; mModel.innerHTML = '<option value="">-- Model --</option>' + list.map(x=>`<option>${x}</option>`).join(''); mModel.disabled = !(b&&p); }
+    async function saveCustomer(allowUpdate) { const r = await callApi('saveCustomer', { mobile: cMobile.value, customerId: cId.value, name: cName.value, address: cAddr.value, location: cLoc.value, pincode: cPin.value }, { allowUpdate }); toast(r.ok ? `Saved: ${r.customerId}` : (r.error||'Error')); }
+    async function saveComplain() { const r = await callApi('saveComplain', { mobile: mMob.value, complainId: mJobId.value, dealer: mDealer.value, brand: mBrand.value, product: mProduct.value, model: mModel.value }); toast(r.ok ? `Saved: ${r.complainId}` : (r.error||'Error')); }
+    async function queueJobSheetUpdate() { calcDist(); const r = await callApi('queueJobUpdate', { jobNo: jId.value, ticketNo: jId.value, mobile: jMob.value, name: jName.value, officeLocation: jOffice.value, location: jCustLoc.value, distance: jDist.value, netAmount: Number(jNet.value||0), status: jStatus.value, actionTaken: jAction.value }); toast(r.ok ? `Queued: ${r.syncId}` : (r.error||'Error')); }
+    async function loadPendingInvoiceJobs() { const r = await callApi('getPendingJobsForInvoice', { filterType: bMode.value === 'dealer' ? 'dealer' : 'mobile', filterValue: bFilter.value }); if (!r.ok) return; bJobSelect.innerHTML = '<option value="">-- Select --</option>' + (r.jobs||[]).map(j=>`<option value="${j.jobId}">${j.jobId} · ${j.customerName}</option>`).join(''); }
+    async function generateInvoice() { const r = await callApi('generateInvoiceByMode', { billingMode: bMode.value, dealer: bMode.value==='dealer'?bFilter.value:'', mobile: bMode.value==='customer'?bFilter.value:'', jobId: bJobSelect.value }); toast(r.ok ? `Invoice: ${r.invoiceId}` : (r.error||'Error')); }
+    async function exportDoc(docType) {
+      const jobId = (jId.value || bJobSelect.value || '').trim();
+      const email = docType === 'STATEMENT' ? (prompt('Email (optional):') || '') : '';
+      const r = await callApi('exportDocPdf', { docType, jobId, email });
+      if (!r.ok) return toast(r.error || 'Export failed');
+      if (r.downloadUrl) window.open(r.downloadUrl, '_blank');
+      if (r.waUrl && confirm('Share on WhatsApp?')) window.open(r.waUrl, '_blank');
+    }
+    async function loadAmcReminders() { const r = await callApi('getAmcReminders', { windowDays: 15 }); amcOut.textContent = JSON.stringify(r.reminders || r, null, 2); }
+    function openPrintView() { calcDist(); prJob.textContent = jId.value||'-'; prCust.textContent = jName.value||'-'; prDist.textContent = jDist.value||'-'; prNet.textContent = jNet.value||'0'; prStatus.textContent = jStatus.value||'-'; printSheet.style.display = 'block'; }
+
+    loadSettingsUi();
+    if (getCfg().apiUrl) loadRefs();
+  </script>
 </body>
 </html>
