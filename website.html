@@ -1,168 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="gu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <meta name="theme-color" content="#07131a" />
   <link rel="icon" href="assets/icon-512.svg" type="image/svg+xml" />
   <title>Krishna Wash Techcare — Home Appliances Service</title>
   <style>
     :root {
-      --bg: #07111f;
-      --card: rgba(17, 30, 49, 0.92);
-      --border: rgba(148, 163, 184, 0.2);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --teal: #14b8a6;
-      --teal-dark: #0f766e;
-      --amber: #fbbf24;
-      --radius: 18px;
+      --bg: #07131a;
+      --panel: #0f212c;
+      --panel-2: #142b38;
+      --text: #eaf4f8;
+      --muted: #93b0be;
+      --accent: #10b981;
+      --wa: #25d366;
+      --border: #234254;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background:
-        radial-gradient(900px 420px at 15% -5%, rgba(20, 184, 166, 0.24), transparent 60%),
-        linear-gradient(160deg, #07111f, #0d1f2d);
+      line-height: 1.5;
     }
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 17, 31, 0.84);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(15, 33, 44, .95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
-      max-width: 1080px; margin: 0 auto; padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-    .brand img { width: 40px; height: 40px; border-radius: 11px; }
-    .brand strong { display: block; font-size: 1rem; }
-    .brand small { color: var(--muted); font-size: 0.74rem; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand-title { font-weight: 700; font-size: 16px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 15px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
-      text-decoration: none; border: 0; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color: #fff; }
-    .btn-amber { background: linear-gradient(135deg, #d97706, var(--amber)); color: #09111d; }
-    .btn-ghost { background: rgba(25, 44, 71, 0.85); color: var(--text); border: 1px solid var(--border); }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 22px 16px 56px; }
+    .btn-primary { background: var(--accent); color: #042117; border-color: var(--accent); }
+    .btn-wa { background: var(--wa); color: #042117; border-color: var(--wa); }
+    main { max-width: 820px; margin: 0 auto; padding: 18px 16px 48px; }
     .hero {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px; align-items: center;
-      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-      padding: 26px; margin-bottom: 20px;
+      background: radial-gradient(circle at top right, #133847, var(--panel) 65%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
     }
-    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.18; }
-    .hero p { color: var(--muted); margin: 0 0 16px; }
-    .tag {
-      display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
-      background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.35);
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+    .service-card, .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
     }
-    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .service-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .service-card p { margin: 0; font-size: 12px; color: var(--muted); }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
+    .field { margin-bottom: 11px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(25, 44, 71, 0.85); color: var(--text); font-size: 0.92rem; margin-bottom: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .brands { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
     footer {
-      text-align: center; color: var(--muted); font-size: 0.82rem;
-      padding: 20px 16px 34px; border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 18px 10px 0;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav">
-      <a class="brand" href="#">
-        <img src="assets/logo.svg" alt="Krishna Wash Techcare" />
-        <div>
-          <strong>Krishna Wash Techcare</strong>
-          <small>Shree Guru Krupa HA Service Centre</small>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="tel:9427363660">Call 9427363660</a>
-        <a class="btn btn-primary" href="index.html">CRM Login</a>
+    <div class="brand">
+      <img src="assets/icon-512.svg" alt="KWT" />
+      <div>
+        <div class="brand-title">Krishna Wash Techcare</div>
+        <div class="brand-sub">Repair &amp; Installation Service</div>
       </div>
     </div>
+    <a class="btn" href="index.html" style="padding:8px 12px;font-size:12px;">CRM Login</a>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div>
-        <span class="tag">Ahmedabad · Gandhinagar · Vetla</span>
-        <h1>Washing Machine, Dishwasher, Dryer & Microwave Service</h1>
-        <p>Installation, repair, genuine spare parts (<code>KWT-P</code>), accessories, અને 6-month AMC reminders સાથે ઝડપી door-step service.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <a class="btn btn-amber" href="#book">Book Service Now</a>
-          <a class="btn btn-ghost" href="https://wa.me/919427363660" target="_blank">WhatsApp Support</a>
-        </div>
+      <h1>Reliable Home Appliances Repair &amp; Installation</h1>
+      <p>Washing Machine, Dishwasher, Clothes Dryer અને Microwave Oven માટે ઝડપી અને વિશ્વસનીય સર્વિસ — Ahmedabad અને આસપાસના વિસ્તારમાં.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:9427363660">Call 9427363660</a>
+        <a class="btn btn-wa" href="https://wa.me/919427363660?text=Hello%20Krishna%20Wash%20Techcare%2C%20I%20need%20service%20support." target="_blank" rel="noopener">WhatsApp Support</a>
       </div>
-      <div class="card" id="book">
-        <h3>Quick Service Request</h3>
-        <form onsubmit="submitBooking(event)">
-          <label>Customer Name</label>
-          <input id="bName" required placeholder="તમારું નામ" />
-          <label>Mobile (10-digit)</label>
-          <input id="bMob" required pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" />
-          <label>Appliance</label>
-          <select id="bApp">
-            <option>Washing Machine (Top/Front Load)</option>
+      <div class="brands">
+        <span class="pill">IFB</span>
+        <span class="pill">Haier</span>
+        <span class="pill">Voltas</span>
+        <span class="pill">LG</span>
+        <span class="pill">Samsung</span>
+        <span class="pill">Bosch</span>
+        <span class="pill">Whirlpool</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="service-card">
+        <h3>Washing Machine</h3>
+        <p>Front Load, Top Load, Error Code Repair &amp; Installation</p>
+      </div>
+      <div class="service-card">
+        <h3>Dishwasher</h3>
+        <p>Drain, Heating, Error &amp; Full Servicing</p>
+      </div>
+      <div class="service-card">
+        <h3>Clothes Dryer</h3>
+        <p>Drum, Belt, Heater &amp; Sensor Repair</p>
+      </div>
+      <div class="service-card">
+        <h3>Microwave Oven</h3>
+        <p>Not Heating, Touch Panel &amp; Installation</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Service Request</h2>
+      <form onsubmit="sendWhatsAppRequest(event)">
+        <div class="field">
+          <label for="reqName">Your Name</label>
+          <input id="reqName" type="text" required placeholder="તમારું નામ" />
+        </div>
+        <div class="field">
+          <label for="reqMobile">Mobile Number</label>
+          <input id="reqMobile" type="tel" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="field">
+          <label for="reqAppliance">Appliance</label>
+          <select id="reqAppliance">
+            <option>Washing Machine</option>
             <option>Dishwasher</option>
             <option>Clothes Dryer</option>
             <option>Microwave Oven</option>
           </select>
-          <label>Area / Address</label>
-          <input id="bArea" placeholder="Area, Society, Pincode" />
-          <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Send on WhatsApp</button>
-        </form>
-      </div>
+        </div>
+        <div class="field">
+          <label for="reqBrand">Brand (Optional)</label>
+          <input id="reqBrand" type="text" placeholder="IFB / Haier / Voltas..." />
+        </div>
+        <div class="field">
+          <label for="reqIssue">Problem / Area</label>
+          <textarea id="reqIssue" rows="2" placeholder="સમસ્યા અને તમારો વિસ્તાર લખો..."></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit" style="width:100%;">Send on WhatsApp</button>
+      </form>
     </section>
 
-    <section class="grid-3">
-      <div class="card">
-        <h3>Installation & Demo</h3>
-        <p>નવા machines નું clean installation, plumbing check, અને serial/warranty tracking.</p>
-      </div>
-      <div class="card">
-        <h3>Repair & Diagnostics</h3>
-        <p>PCB, motor, spin/drain, અને error-code troubleshooting સાથે transparent Job Sheet.</p>
-      </div>
-      <div class="card">
-        <h3>Dealer Batch Billing</h3>
-        <p>Dealers માટે consolidated invoices અને Customers માટે direct Customer ID billing.</p>
-      </div>
-    </section>
+    <footer>
+      Krishna Wash Techcare · Mobile: 9427363660
+    </footer>
   </main>
 
-  <footer>
-    Krishna Wash Techcare · Office Base: 23.064575, 72.585822 · Helpdesk: 9427363660
-  </footer>
-
   <script>
-    function submitBooking(e) {
+    function sendWhatsAppRequest(e) {
       e.preventDefault();
-      const mob = bMob.value.replace(/\D/g, '').slice(-10);
-      const text = [
-        '*Krishna Wash Techcare - Service Request*',
-        'Name: ' + bName.value.trim(),
-        'Mobile: ' + mob,
-        'Appliance: ' + bApp.value,
-        'Area: ' + (bArea.value.trim() || '-')
-      ].join('\n');
-      window.open('https://wa.me/919427363660?text=' + encodeURIComponent(text), '_blank');
+      const name = document.getElementById('reqName').value.trim();
+      const mob = document.getElementById('reqMobile').value.replace(/\D/g, '').slice(-10);
+      const app = document.getElementById('reqAppliance').value;
+      const brand = document.getElementById('reqBrand').value.trim();
+      const issue = document.getElementById('reqIssue').value.trim();
+
+      const msg = [
+        'Hello Krishna Wash Techcare,',
+        'New Service Request:',
+        `Name: ${name}`,
+        `Mobile: ${mob}`,
+        `Appliance: ${app}`,
+        brand ? `Brand: ${brand}` : '',
+        issue ? `Details: ${issue}` : ''
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/919427363660?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
     }
   </script>
 </body>
 </html>
+
