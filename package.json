@@ -4,8 +4,8 @@
   "private": true,
   "description": "Krishna Wash Techcare CRM - Capacitor Android & Web App",
   "scripts": {
-    "build": "mkdir -p www && cp index.html manifest.json www/ && cp -r assets www/ 2>/dev/null || true"
-  },
+    "build": "mkdir -p www && cp index.html website.html manifest.json www/ && cp -r assets www/ 2>/dev/null || true"
+
   "dependencies": {
     "@capacitor/core": "^6.0.0",
     "@capacitor/android": "^6.0.0"
