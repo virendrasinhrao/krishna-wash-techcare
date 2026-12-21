@@ -56,19 +56,17 @@ jobs:
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: www
-
-      - name: Deploy to GitHub Pages
-        id: pages_deploy
-        uses: actions/deploy-pages@v4
+         path: www
 
       - name: Prepare Capacitor Android project
         run: |
           set -e
+          npm install --no-save @capacitor/cli@6 @capacitor/android@6 @capacitor/core@6
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
+
 
       - name: Generate launcher PNG icons
         run: |
