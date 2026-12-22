@@ -141,9 +141,14 @@ jobs:
           fi
           ls -la artifacts
 
+      - name: Upload Artifacts to Workflow Summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: KWT-App-Builds-v1.0.${{ github.run_number }}
+          path: artifacts/*
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
-        if: github.event_name == 'push'
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Krishna Wash Techcare v1.0.${{ github.run_number }}
