@@ -56,7 +56,11 @@ jobs:
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-         path: www
+          path: www
+
+      - name: Deploy to GitHub Pages
+        id: pages_deploy
+        uses: actions/deploy-pages@v4
 
       - name: Prepare Capacitor Android project
         run: |
@@ -67,6 +71,18 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Update Android Version Code & Name
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          set -e
+          GRADLE_FILE="android/app/build.gradle"
+          if [ -f "$GRADLE_FILE" ]; then
+            sed -i -E "s/versionCode[[:space:]]*=*[[:space:]]*[0-9]+/versionCode ${VERSION_CODE}/g" "$GRADLE_FILE"
+            sed -i -E "s/versionName[[:space:]]*=*[[:space:]]*[\"'][^\"']*[\"']/versionName \"${VERSION_NAME}\"/g" "$GRADLE_FILE"
+            grep -E "versionCode|versionName" "$GRADLE_FILE"
+          fi
 
       - name: Generate launcher PNG icons
         run: |
@@ -96,19 +112,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           set -e
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > android/app/kwt-release.jks
-
-            # Inject versionCode / versionName if present in build.gradle
-            GRADLE_FILE="android/app/build.gradle"
-            if [ -f "$GRADLE_FILE" ]; then
-              sed -i "s/versionCode [0-9]\+/versionCode ${VERSION_CODE}/g" "$GRADLE_FILE" || true
-              sed -i "s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/g" "$GRADLE_FILE" || true
-            fi
 
             cd android
             ./gradlew bundleRelease --no-daemon \
